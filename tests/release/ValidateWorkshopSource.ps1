@@ -130,9 +130,13 @@ function Test-NoDateShapedText {
     return -not ([string]::Join("`n", $Lines) -match $dateShapedTextPattern)
 }
 
+Assert-ReleaseCondition (@($changelogLines -ceq '## 1.2.3').Count -eq 1) 'exact current 1.2.3 changelog heading'
+Assert-ReleaseCondition (@($changelogLines -match '^## 1\.2\.3').Count -eq 1) 'exactly one changelog 1.2.3 heading'
+Assert-ReleaseCondition (@($steamChangeNoteLines -ceq '## 1.2.3').Count -eq 1) 'exact current Steam 1.2.3 heading'
+Assert-ReleaseCondition (@($steamChangeNoteLines -match '^## 1\.2\.3').Count -eq 1) 'exactly one Steam 1.2.3 heading'
 Assert-ReleaseCondition (@($changelogLines -ceq '## 1.2.2').Count -eq 1) 'exact released 1.2.2 changelog heading'
 Assert-ReleaseCondition (@($changelogLines -match '^## 1\.2\.2').Count -eq 1) 'exactly one changelog 1.2.2 heading'
-Assert-ReleaseCondition (@($steamChangeNoteLines -ceq '## 1.2.2').Count -eq 1) 'exact current Steam 1.2.2 heading'
+Assert-ReleaseCondition (@($steamChangeNoteLines -ceq '## 1.2.2').Count -eq 1) 'exact released Steam 1.2.2 heading'
 Assert-ReleaseCondition (@($steamChangeNoteLines -match '^## 1\.2\.2').Count -eq 1) 'exactly one Steam 1.2.2 heading'
 Assert-ReleaseCondition (@($changelogLines -ceq '## 1.2.1 - 2026-09-13').Count -eq 1) 'exact released 1.2.1 changelog heading'
 Assert-ReleaseCondition (@($changelogLines -match '^## 1\.2\.1').Count -eq 1) 'exactly one changelog 1.2.1 heading'
@@ -142,10 +146,12 @@ Assert-ReleaseCondition (@($changelogLines -ceq '## 1.2.0 - 2026-09-11').Count -
 Assert-ReleaseCondition (@($changelogLines -match '^## 1\.2\.0').Count -eq 1) 'exactly one changelog 1.2.0 heading'
 Assert-ReleaseCondition (@($steamChangeNoteLines -ceq '## 1.2.0').Count -eq 1) 'exact released Steam 1.2.0 heading'
 Assert-ReleaseCondition (@($steamChangeNoteLines -match '^## 1\.2\.0').Count -eq 1) 'exactly one Steam 1.2.0 heading'
-Assert-ReleaseCondition (@($changelogLines -match '^## ')[0] -ceq '## 1.2.2') 'changelog latest release is 1.2.2'
-Assert-ReleaseCondition (@($steamChangeNoteLines -match '^## ')[0] -ceq '## 1.2.2') 'Steam latest release is 1.2.2'
-Assert-ReleaseCondition (@($changelogLines -match '^## ')[1] -ceq '## 1.2.1 - 2026-09-13') 'changelog 1.2.1 follows 1.2.2'
-Assert-ReleaseCondition (@($steamChangeNoteLines -match '^## ')[1] -ceq '## 1.2.1') 'Steam 1.2.1 follows 1.2.2'
+Assert-ReleaseCondition (@($changelogLines -match '^## ')[0] -ceq '## 1.2.3') 'changelog latest release is 1.2.3'
+Assert-ReleaseCondition (@($steamChangeNoteLines -match '^## ')[0] -ceq '## 1.2.3') 'Steam latest release is 1.2.3'
+Assert-ReleaseCondition (@($changelogLines -match '^## ')[1] -ceq '## 1.2.2') 'changelog 1.2.2 follows 1.2.3'
+Assert-ReleaseCondition (@($steamChangeNoteLines -match '^## ')[1] -ceq '## 1.2.2') 'Steam 1.2.2 follows 1.2.3'
+Assert-ReleaseCondition (@($changelogLines -match '^## ')[2] -ceq '## 1.2.1 - 2026-09-13') 'changelog 1.2.1 follows 1.2.2'
+Assert-ReleaseCondition (@($steamChangeNoteLines -match '^## ')[2] -ceq '## 1.2.1') 'Steam 1.2.1 follows 1.2.2'
 Assert-ReleaseCondition (@($changelogLines -ceq '## 1.1.2 - 2026-09-08').Count -eq 1) 'exact released 1.1.2 changelog heading'
 Assert-ReleaseCondition (@($changelogLines -match '^## 1\.1\.2').Count -eq 1) 'exactly one changelog 1.1.2 heading'
 Assert-ReleaseCondition (@($steamChangeNoteLines -ceq '## 1.1.2').Count -eq 1) 'exact released Steam 1.1.2 heading'
@@ -181,10 +187,14 @@ $release121ChangelogContent = @($release121ChangelogBody | Where-Object { -not [
 $release121SteamContent = @($release121SteamBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 $release122ChangelogBody = @(Get-MarkdownSectionBody -Lines $changelogLines -Heading '## 1.2.2')
 $release122SteamBody = @(Get-MarkdownSectionBody -Lines $steamChangeNoteLines -Heading '## 1.2.2')
-$release122GithubBody = @(Get-MarkdownDocumentBody -Lines $githubReleaseNoteLines -Heading '# Survivor Leveling & Advancement v1.2.2')
 $release122ChangelogContent = @($release122ChangelogBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 $release122SteamContent = @($release122SteamBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
-$release122GithubContent = @($release122GithubBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+$release123ChangelogBody = @(Get-MarkdownSectionBody -Lines $changelogLines -Heading '## 1.2.3')
+$release123SteamBody = @(Get-MarkdownSectionBody -Lines $steamChangeNoteLines -Heading '## 1.2.3')
+$release123GithubBody = @(Get-MarkdownDocumentBody -Lines $githubReleaseNoteLines -Heading '# Survivor Leveling & Advancement v1.2.3')
+$release123ChangelogContent = @($release123ChangelogBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+$release123SteamContent = @($release123SteamBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+$release123GithubContent = @($release123GithubBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 $release110ChangelogContent = @($release110ChangelogBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 $release110SteamContent = @($release110SteamBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 $releasedSteamContent = @($releasedSteamBody | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
@@ -239,13 +249,16 @@ $release120ChangelogBullets = @($release120ChangelogBody | Where-Object { $_.Sta
 $release120SteamBullets = @($release120SteamBody | Where-Object { $_.StartsWith('- ', [StringComparison]::Ordinal) })
 $release121ChangelogBullets = @($release121ChangelogBody | Where-Object { $_.StartsWith('- ', [StringComparison]::Ordinal) })
 $release122ChangelogBullets = @($release122ChangelogBody | Where-Object { $_.StartsWith('- ', [StringComparison]::Ordinal) })
+$release123ChangelogBullets = @($release123ChangelogBody | Where-Object { $_.StartsWith('- ', [StringComparison]::Ordinal) })
 Assert-ReleaseCondition ($release120ChangelogBullets.Count -gt 0) 'non-empty released 1.2.0 change notes'
 Assert-ReleaseCondition ([string]::Join("`n", $release120ChangelogContent) -ceq [string]::Join("`n", $release120SteamContent)) 'exact ordered equality between changelog and Steam 1.2.0 notes'
 Assert-ReleaseCondition ($release121ChangelogBullets.Count -gt 0) 'non-empty released 1.2.1 change notes'
 Assert-ReleaseCondition ([string]::Join("`n", $release121ChangelogContent) -ceq [string]::Join("`n", $release121SteamContent)) 'exact ordered equality between changelog and Steam 1.2.1 notes'
-Assert-ReleaseCondition ($release122ChangelogBullets.Count -gt 0) 'non-empty current 1.2.2 change notes'
+Assert-ReleaseCondition ($release122ChangelogBullets.Count -gt 0) 'non-empty released 1.2.2 change notes'
 Assert-ReleaseCondition ([string]::Join("`n", $release122ChangelogContent) -ceq [string]::Join("`n", $release122SteamContent)) 'exact ordered equality between changelog and Steam 1.2.2 notes'
-Assert-ReleaseCondition ([string]::Join("`n", $release122SteamContent) -ceq [string]::Join("`n", $release122GithubContent)) 'exact ordered equality between Steam and GitHub 1.2.2 notes'
+Assert-ReleaseCondition ($release123ChangelogBullets.Count -gt 0) 'non-empty current 1.2.3 change notes'
+Assert-ReleaseCondition ([string]::Join("`n", $release123ChangelogContent) -ceq [string]::Join("`n", $release123SteamContent)) 'exact ordered equality between changelog and Steam 1.2.3 notes'
+Assert-ReleaseCondition ([string]::Join("`n", $release123SteamContent) -ceq [string]::Join("`n", $release123GithubContent)) 'exact ordered equality between Steam and GitHub 1.2.3 notes'
 Assert-ReleaseCondition ($release110ChangelogContent.Count -gt 0) 'non-empty changelog 1.1.0 section'
 Assert-ReleaseCondition ($release110SteamContent.Count -gt 0) 'non-empty Steam 1.1.0 section'
 Assert-ReleaseCondition ([string]::Join("`n", $release110ChangelogBullets) -ceq [string]::Join("`n", $expectedNextUpdateBullets)) 'exact changelog 1.1.0 update bullets'
@@ -263,7 +276,7 @@ Assert-ReleaseCondition ([string]::Join("`n", $release112SteamBullets) -ceq [str
 Assert-ReleaseCondition ([string]::Join("`n", $release112ChangelogBullets) -ceq [string]::Join("`n", $release112SteamBullets)) 'exact ordered equality between changelog and Steam 1.1.2 bullets'
 $extraRelease112BulletFixture = @($release112ChangelogBullets + '- Unexpected extra v1.1.2 change-note bullet.')
 Assert-ReleaseCondition (-not ([string]::Join("`n", $extraRelease112BulletFixture) -ceq [string]::Join("`n", $expectedRelease112Bullets))) 'extra v1.1.2 change-note bullet fixture fails exact contract'
-Assert-ReleaseCondition (@($githubReleaseNoteLines -ceq '# Survivor Leveling & Advancement v1.2.2').Count -eq 1) 'exact GitHub v1.2.2 release title'
+Assert-ReleaseCondition (@($githubReleaseNoteLines -ceq '# Survivor Leveling & Advancement v1.2.3').Count -eq 1) 'exact GitHub v1.2.3 release title'
 Assert-ReleaseCondition (@($githubReleaseNoteLines -match '^# ').Count -eq 1) 'exactly one GitHub release title'
 Assert-ReleaseCondition (@($githubReleaseNoteLines -ceq 'Draft release notes').Count -eq 0) 'GitHub notes omit stale draft label'
 Assert-ReleaseCondition (-not $githubReleaseNoteText.Contains('Version 1.1.2 is not yet released and is awaiting live acceptance.')) 'GitHub notes omit stale unreleased blurb'
@@ -275,7 +288,9 @@ Assert-ReleaseCondition (Test-NoDateShapedText -Lines $release121ChangelogBody) 
 Assert-ReleaseCondition (Test-NoDateShapedText -Lines $release121SteamBody) 'Steam v1.2.1 body omits invented release date'
 Assert-ReleaseCondition (Test-NoDateShapedText -Lines $release122ChangelogBody) 'changelog v1.2.2 body keeps any release date in its heading'
 Assert-ReleaseCondition (Test-NoDateShapedText -Lines $release122SteamBody) 'Steam v1.2.2 body omits invented release date'
-Assert-ReleaseCondition (Test-NoDateShapedText -Lines $release122GithubBody) 'GitHub v1.2.2 body omits invented release date'
+Assert-ReleaseCondition (Test-NoDateShapedText -Lines $release123ChangelogBody) 'changelog v1.2.3 body keeps any release date in its heading'
+Assert-ReleaseCondition (Test-NoDateShapedText -Lines $release123SteamBody) 'Steam v1.2.3 body omits invented release date'
+Assert-ReleaseCondition (Test-NoDateShapedText -Lines $release123GithubBody) 'GitHub v1.2.3 body omits invented release date'
 $datedChangelogBodyFixture = @($release112ChangelogBody + 'Planned release date: 2026-09-02')
 $datedSteamBodyFixture = @($release112SteamBody + 'Planned release date: 2026-09-02')
 Assert-ReleaseCondition (-not (Test-NoDateShapedText -Lines $datedChangelogBodyFixture)) 'invented date in changelog v1.1.2 body fixture fails'
@@ -328,9 +343,11 @@ function Remove-Release122AllowedRefactorBullet {
 
     return @($Content | Select-Object -First $index) + @($Content | Select-Object -Skip ($index + 1))
 }
-Assert-ReleaseCondition (Test-NoDeveloperFacingReleaseHousekeeping -Bullets @(Remove-Release122AllowedRefactorBullet -Content $release122ChangelogContent)) 'current changelog 1.2.2 content omits developer-facing housekeeping'
-Assert-ReleaseCondition (Test-NoDeveloperFacingReleaseHousekeeping -Bullets @(Remove-Release122AllowedRefactorBullet -Content $release122SteamContent)) 'current Steam 1.2.2 content omits developer-facing housekeeping'
-Assert-ReleaseCondition (Test-NoDeveloperFacingReleaseHousekeeping -Bullets @(Remove-Release122AllowedRefactorBullet -Content $release122GithubContent)) 'current GitHub 1.2.2 content omits developer-facing housekeeping'
+Assert-ReleaseCondition (Test-NoDeveloperFacingReleaseHousekeeping -Bullets @(Remove-Release122AllowedRefactorBullet -Content $release122ChangelogContent)) 'released changelog 1.2.2 content omits developer-facing housekeeping'
+Assert-ReleaseCondition (Test-NoDeveloperFacingReleaseHousekeeping -Bullets @(Remove-Release122AllowedRefactorBullet -Content $release122SteamContent)) 'released Steam 1.2.2 content omits developer-facing housekeeping'
+Assert-ReleaseCondition (Test-NoDeveloperFacingReleaseHousekeeping -Bullets $release123ChangelogContent) 'current changelog 1.2.3 content omits developer-facing housekeeping'
+Assert-ReleaseCondition (Test-NoDeveloperFacingReleaseHousekeeping -Bullets $release123SteamContent) 'current Steam 1.2.3 content omits developer-facing housekeeping'
+Assert-ReleaseCondition (Test-NoDeveloperFacingReleaseHousekeeping -Bullets $release123GithubContent) 'current GitHub 1.2.3 content omits developer-facing housekeeping'
 $secondRelease122RefactorFixture = @($release122ChangelogContent + '- Refactored the advancement code.')
 $duplicateRelease122RefactorFixture = @($release122ChangelogContent + $release122AllowedRefactorBullet)
 Assert-ReleaseCondition (-not (Test-NoDeveloperFacingReleaseHousekeeping -Bullets @(Remove-Release122AllowedRefactorBullet -Content $secondRelease122RefactorFixture))) 'second 1.2.2 refactoring bullet fixture is rejected'
@@ -553,7 +570,7 @@ foreach ($readmeHeading in @(
 }
 Assert-ReleaseCondition ($readmeText.Contains('Internal mod ID: `SurvivorLevelingAdvancement`')) 'README internal mod ID'
 Assert-ReleaseCondition ($readmeText.Contains('Target version: Project Zomboid Build 42.20')) 'README Build 42.20 target'
-Assert-ReleaseCondition ($readmeText.Contains('Currently developed and tested on: Project Zomboid 42.22.0')) 'README tested patch'
+Assert-ReleaseCondition ($readmeText.Contains('Currently developed and tested on: Project Zomboid 42.23.0')) 'README tested patch'
 Assert-ReleaseCondition ($readmeText.Contains('[Subscribe through the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3792412209)')) 'README supported Workshop installation'
 Assert-ReleaseCondition ($readmeText.Contains('[Report a bug or issue](https://github.com/Skeptic043/survivor-leveling-and-advancement/issues/new/choose)')) 'README issue link'
 Assert-ReleaseCondition ($readmeText.Contains('[Changelog](CHANGELOG.md)')) 'README changelog link'
@@ -683,8 +700,8 @@ foreach ($boundary in @(
 )) {
     Assert-ReleaseCondition ($normalizedMarkdown.Contains($boundary)) "Workshop retains factual boundary: $boundary"
 }
-Assert-ReleaseCondition (@($descriptionLines -ceq '- Developed/tested on version: 42.22.0').Count -eq 1) 'exact Markdown developed-and-tested version'
-Assert-ReleaseCondition (@($workshopLines -ceq 'description=[*]Developed/tested on version: 42.22.0').Count -eq 1) 'exact Workshop developed-and-tested version'
+Assert-ReleaseCondition (@($descriptionLines -ceq '- Developed/tested on version: 42.23.0').Count -eq 1) 'exact Markdown developed-and-tested version'
+Assert-ReleaseCondition (@($workshopLines -ceq 'description=[*]Developed/tested on version: 42.23.0').Count -eq 1) 'exact Workshop developed-and-tested version'
 Assert-ReleaseCondition (@($descriptionLines -ceq '- Required dependencies: None').Count -eq 1) 'exact Markdown dependency declaration'
 Assert-ReleaseCondition (@($workshopLines -ceq 'description=[*]Required dependencies: None').Count -eq 1) 'exact Workshop dependency declaration'
 Assert-ReleaseCondition (-not $descriptionText.Contains('content track')) 'Markdown omits content-track wording'
