@@ -2,6 +2,10 @@
 
 All notable public changes will be documented here.
 
+## 1.2.3
+
+- Per-skill sandbox option names now match the Norwegian skill names the game renamed in Build 42.23.
+
 ## 1.2.2
 
 - Per-skill sandbox option names now match the game's renamed skills in Catalan, Dutch, Finnish, German, Indonesian, Italian, Norwegian, Polish, Romanian, Spanish (Argentina, Chile and Mexico), Thai, Turkish and Ukrainian.
